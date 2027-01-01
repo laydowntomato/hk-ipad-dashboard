@@ -49,8 +49,8 @@ window.DASHBOARD_CONFIG = {
     // 分區雨量提示（只於過去一小時錄得降雨 > 0mm 時顯示）
     rainfallDistrict: '荃灣',
 
-    // 九天預報顯示日數（建議 3 或 4 日以配合 1024x768 單頁高度）
-    forecastDays: 4,
+    // 九天預報顯示日數（預設顯示未來 7 天，配合 1024x768 單頁高度精簡排版）
+    forecastDays: 7,
 
     // 天氣更新頻率：15 分鐘（毫秒）
     refreshMs: 900000

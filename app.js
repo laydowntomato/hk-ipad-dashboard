@@ -765,7 +765,7 @@
       return;
     }
 
-    var maxDays = WX_CFG.forecastDays || 4;
+    var maxDays = WX_CFG.forecastDays || 7;
     var items = data.weatherForecast;
     var count = items.length < maxDays ? items.length : maxDays;
     var frag = document.createDocumentFragment();
