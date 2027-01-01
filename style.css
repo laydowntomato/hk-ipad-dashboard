@@ -1,0 +1,1077 @@
+/* ==========================================================================
+   香港家居資訊與九巴 30X 實時班次顯示板 - 樣式表 (style.css)
+   嚴格相容 iPad mini 2 (iOS 12.5.7 / Safari 12)
+   - 不使用 flex gap、dvh/svh、aspect-ratio、:has()、backdrop-filter、CSS Nesting
+   - 專為 1024 x 768 橫向滿版 (overflow: hidden) 設計
+   ========================================================================== */
+
+* {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+html,
+body {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #06080c;
+  color: #f1f5f9;
+  font-family: -apple-system, "PingFang HK", "Helvetica Neue", "Microsoft JhengHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* 主外框：留出頂部 24px 空間避開 iPad black-translucent 狀態列 */
+.app-shell {
+  width: 100%;
+  height: 100%;
+  padding: 24px 18px 12px 18px;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  background-color: #06080c;
+}
+
+/* 主內容雙欄區 */
+.main-grid {
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: row;
+  flex-direction: row;
+  -webkit-align-items: stretch;
+  align-items: stretch;
+}
+
+/* 左側欄：約 40% */
+.left-col {
+  width: 40%;
+  min-width: 0;
+  margin-right: 16px;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+}
+
+/* 右側主區：約 60% */
+.right-col {
+  -webkit-flex: 1 1 60%;
+  flex: 1 1 60%;
+  min-width: 0;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+}
+
+/* 通用卡片樣式 */
+.card {
+  background-color: #10151f;
+  border: 1px solid #232d3f;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   左側上方：特大時鐘與日期卡片
+   ========================================================================== */
+.clock-card {
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  padding: 18px 22px 18px 22px;
+  margin-bottom: 14px;
+}
+
+.clock-meta {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  -webkit-align-items: center;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.tz-badge {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #7dd3fc;
+  background-color: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.mode-pill {
+  font-size: 12px;
+  font-weight: 600;
+  color: #c4b5fd;
+  background-color: rgba(139, 92, 246, 0.16);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+
+.clock-time-row {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: baseline;
+  align-items: baseline;
+  line-height: 1.02;
+  margin-bottom: 8px;
+}
+
+.clock-hm {
+  font-size: 80px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-sec {
+  font-size: 34px;
+  font-weight: 500;
+  color: #64748b;
+  margin-left: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-date {
+  font-size: 21px;
+  font-weight: 500;
+  color: #cbd5e1;
+  letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   左側下方：香港天文台天氣卡片
+   ========================================================================== */
+.weather-card {
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 16px 20px 14px 20px;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+}
+
+.weather-current {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.weather-icon-wrap {
+  width: 72px;
+  height: 72px;
+  border-radius: 14px;
+  background-color: #172030;
+  border: 1px solid #263247;
+  margin-right: 16px;
+  -webkit-flex: 0 0 72px;
+  flex: 0 0 72px;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+}
+
+.weather-icon-img {
+  width: 56px;
+  height: 56px;
+  display: block;
+}
+
+.weather-icon-fallback {
+  font-size: 24px;
+  font-weight: 700;
+  color: #93c5fd;
+}
+
+.weather-temp-block {
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.weather-temp-row {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: baseline;
+  align-items: baseline;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.weather-temp {
+  font-size: 56px;
+  font-weight: 700;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.weather-unit {
+  font-size: 22px;
+  font-weight: 600;
+  color: #94a3b8;
+  margin-left: 3px;
+}
+
+.weather-sub-row {
+  font-size: 16px;
+  color: #cbd5e1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.weather-station {
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.meta-sep {
+  color: #475569;
+  margin: 0 4px;
+}
+
+.weather-humidity {
+  color: #7dd3fc;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.weather-rain {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #bae6fd;
+  background-color: rgba(14, 165, 233, 0.2);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 天氣警告橫幅 */
+.warning-box {
+  border-radius: 10px;
+  padding: 9px 12px;
+  margin-bottom: 12px;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: flex-start;
+  align-items: flex-start;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+}
+
+.warning-box.is-calm {
+  background-color: #151c29;
+  border: 1px solid #222c3e;
+}
+
+.warning-box.is-tip {
+  background-color: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.38);
+}
+
+.warning-box.is-active {
+  background-color: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(248, 113, 113, 0.45);
+}
+
+.warning-badge {
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 6px;
+  padding: 2px 7px;
+  margin-right: 8px;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+.warning-box.is-calm .warning-badge {
+  background-color: #243044;
+  color: #94a3b8;
+}
+
+.warning-box.is-tip .warning-badge {
+  background-color: #d97706;
+  color: #ffffff;
+}
+
+.warning-box.is-active .warning-badge {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+.warning-text {
+  font-size: 13.5px;
+  line-height: 1.38;
+  color: #94a3b8;
+  overflow: hidden;
+  max-height: 56px;
+}
+
+.warning-box.is-tip .warning-text {
+  color: #fde68a;
+  font-weight: 500;
+}
+
+.warning-box.is-active .warning-text {
+  color: #fecaca;
+  font-weight: 500;
+}
+
+/* 未來預報清單 */
+.forecast-section {
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+}
+
+.section-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748b;
+  letter-spacing: 0.8px;
+  margin-bottom: 8px;
+}
+
+.forecast-list {
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+}
+
+.forecast-placeholder {
+  font-size: 15px;
+  color: #64748b;
+  padding: 16px 0;
+}
+
+.forecast-row {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  background-color: #151c29;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  padding: 7px 12px;
+  margin-bottom: 7px;
+}
+
+.forecast-row:last-child {
+  margin-bottom: 0;
+}
+
+.fc-day {
+  width: 66px;
+  -webkit-flex: 0 0 66px;
+  flex: 0 0 66px;
+  margin-right: 8px;
+}
+
+.fc-week {
+  font-size: 15px;
+  font-weight: 700;
+  color: #e2e8f0;
+  display: block;
+  line-height: 1.15;
+}
+
+.fc-date {
+  font-size: 12px;
+  color: #64748b;
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+
+.fc-icon {
+  width: 30px;
+  height: 30px;
+  margin-right: 10px;
+  -webkit-flex: 0 0 30px;
+  flex: 0 0 30px;
+  display: block;
+}
+
+.fc-desc {
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 14px;
+  color: #cbd5e1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-right: 10px;
+}
+
+.fc-temps {
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.fc-min {
+  color: #7dd3fc;
+}
+
+.fc-slash {
+  color: #475569;
+  margin: 0 3px;
+  font-weight: 400;
+}
+
+.fc-max {
+  color: #fbbf24;
+}
+
+/* ==========================================================================
+   右側主區：九巴 30X 專屬單一大卡片
+   ========================================================================== */
+.bus-card {
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  padding: 22px 24px 20px 24px;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+}
+
+/* 標題列 */
+.bus-header {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  -webkit-align-items: center;
+  align-items: center;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #222c3f;
+  margin-bottom: 18px;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+}
+
+.bus-header-left {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  min-width: 0;
+}
+
+.kmb-badge {
+  background-color: #e30613;
+  color: #ffffff;
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -1px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  margin-right: 18px;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  box-shadow: 0 4px 14px rgba(227, 6, 19, 0.35);
+}
+
+.bus-title-group {
+  min-width: 0;
+}
+
+.bus-stop-row {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: baseline;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+
+.bus-stop-name {
+  font-size: 30px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-right: 10px;
+}
+
+.bus-official-stop {
+  font-size: 14px;
+  font-weight: 500;
+  color: #94a3b8;
+  background-color: #182132;
+  border: 1px solid #27344a;
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+
+.bus-dest-row {
+  font-size: 21px;
+  color: #cbd5e1;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+}
+
+.dest-arrow {
+  color: #f87171;
+  font-weight: 700;
+  margin-right: 6px;
+}
+
+.dest-prefix {
+  color: #94a3b8;
+  margin-right: 5px;
+}
+
+.bus-dest-name {
+  color: #f8fafc;
+  font-weight: 600;
+}
+
+.bus-header-right {
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  margin-left: 10px;
+}
+
+.live-pill {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6ee7b7;
+  background-color: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  border-radius: 999px;
+  padding: 5px 12px;
+}
+
+.live-pill.is-late {
+  color: #c4b5fd;
+  background-color: rgba(139, 92, 246, 0.14);
+  border-color: rgba(167, 139, 250, 0.35);
+}
+
+.live-pill.is-stale {
+  color: #fca5a5;
+  background-color: rgba(239, 68, 68, 0.14);
+  border-color: rgba(248, 113, 113, 0.4);
+}
+
+/* 主視覺區：下一班車 */
+.bus-hero {
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  background-color: #151c29;
+  border: 2px solid #263349;
+  border-radius: 16px;
+  padding: 20px 26px 20px 26px;
+  margin-bottom: 16px;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+}
+
+/* 5 分鐘內：暖黃高亮準備出門 */
+.bus-hero.is-soon {
+  background-color: #1d1a11;
+  border-color: #f59e0b;
+}
+
+.bus-hero.is-soon .hero-num,
+.bus-hero.is-soon .hero-unit {
+  color: #fbbf24;
+}
+
+.bus-hero.is-soon .hero-eta-time {
+  color: #fde68a;
+}
+
+/* 即將抵達 (< 1 分鐘)：翡翠綠高亮 */
+.bus-hero.is-arriving {
+  background-color: #0e1e1a;
+  border-color: #10b981;
+}
+
+.bus-hero.is-arriving .hero-num,
+.bus-hero.is-arriving .hero-unit {
+  color: #34d399;
+}
+
+.bus-hero.is-arriving .hero-eta-time {
+  color: #a7f3d0;
+}
+
+/* 暫無班次 */
+.bus-hero.is-empty .hero-num {
+  font-size: 52px;
+  color: #94a3b8;
+  letter-spacing: 1px;
+}
+
+.bus-hero.is-empty .hero-note {
+  max-width: 310px;
+  white-space: normal;
+  line-height: 1.32;
+  max-height: 40px;
+}
+
+/* 斷線或資料過期時不顯示亮色出門提示 */
+.bus-hero.is-stale {
+  border-color: #7f1d1d;
+  background-color: #17151b;
+}
+
+.bus-hero.is-stale .hero-num,
+.bus-hero.is-stale .hero-unit {
+  color: #cbd5e1;
+}
+
+.hero-top-row {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  -webkit-align-items: center;
+  align-items: center;
+}
+
+.hero-label {
+  font-size: 19px;
+  font-weight: 600;
+  color: #94a3b8;
+  letter-spacing: 1px;
+}
+
+.hero-badges {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+}
+
+.alert-pill {
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 4px 12px;
+  margin-right: 10px;
+}
+
+.alert-pill.is-soon {
+  background-color: #f59e0b;
+  color: #090d14;
+}
+
+.alert-pill.is-arriving {
+  background-color: #10b981;
+  color: #04130e;
+}
+
+.alert-pill.is-stale {
+  background-color: #991b1b;
+  color: #fee2e2;
+}
+
+.rmk-pill {
+  display: inline-block;
+  font-size: 15px;
+  font-weight: 600;
+  color: #e2e8f0;
+  background-color: #233046;
+  border: 1px solid #334563;
+  border-radius: 8px;
+  padding: 4px 12px;
+  max-width: 190px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rmk-pill.is-live {
+  color: #7dd3fc;
+  background-color: rgba(14, 165, 233, 0.14);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.rmk-pill.is-scheduled {
+  color: #cbd5e1;
+  background-color: #1e293b;
+  border-color: #334155;
+}
+
+.rmk-pill.is-warning {
+  color: #fde68a;
+  background-color: rgba(245, 158, 11, 0.16);
+  border-color: rgba(251, 191, 36, 0.4);
+}
+
+.rmk-pill.is-compact {
+  font-size: 14px;
+  padding: 3px 10px;
+  max-width: 132px;
+}
+
+.hero-main-row {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: flex-start;
+  justify-content: flex-start;
+  padding: 6px 0;
+}
+
+.hero-countdown {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: baseline;
+  align-items: baseline;
+  line-height: 1;
+}
+
+.hero-num {
+  font-size: 136px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-num.is-text-mode {
+  font-size: 76px;
+  letter-spacing: 2px;
+}
+
+.hero-unit {
+  font-size: 40px;
+  font-weight: 600;
+  color: #cbd5e1;
+  margin-left: 14px;
+}
+
+.hero-bottom-row {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  -webkit-align-items: flex-end;
+  align-items: flex-end;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  padding-top: 14px;
+}
+
+.hero-eta-group {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: baseline;
+  align-items: baseline;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+}
+
+.hero-eta-label {
+  font-size: 17px;
+  color: #94a3b8;
+  margin-right: 12px;
+}
+
+.hero-eta-time {
+  font-size: 40px;
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-note {
+  font-size: 15px;
+  color: #94a3b8;
+  text-align: right;
+  max-width: 240px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 次要班次區：第 2、3 班 */
+.bus-upcoming {
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+}
+
+.upcoming-row {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  background-color: #151c29;
+  border: 1px solid #232f44;
+  border-radius: 13px;
+  padding: 16px 22px;
+  margin-bottom: 12px;
+}
+
+.upcoming-row:last-child {
+  margin-bottom: 0;
+}
+
+.upcoming-seq {
+  font-size: 17px;
+  font-weight: 600;
+  color: #94a3b8;
+  width: 78px;
+  -webkit-flex: 0 0 78px;
+  flex: 0 0 78px;
+}
+
+.upcoming-countdown {
+  font-size: 34px;
+  font-weight: 700;
+  color: #f8fafc;
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+
+.upcoming-countdown.is-soon {
+  color: #fbbf24;
+}
+
+.upcoming-countdown.is-arriving {
+  color: #34d399;
+}
+
+.upcoming-countdown.is-empty {
+  font-size: 22px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.upcoming-meta {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  margin-left: 10px;
+}
+
+.upcoming-eta {
+  font-size: 26px;
+  font-weight: 600;
+  color: #cbd5e1;
+  margin-right: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   底部極窄狀態列
+   ========================================================================== */
+.status-bar {
+  -webkit-flex: 0 0 36px;
+  flex: 0 0 36px;
+  height: 36px;
+  margin-top: 10px;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  -webkit-align-items: center;
+  align-items: center;
+  padding: 0 4px;
+}
+
+.status-left {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  font-size: 13px;
+  color: #64748b;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.status-item {
+  font-variant-numeric: tabular-nums;
+}
+
+.status-sep {
+  margin: 0 8px;
+  color: #334155;
+}
+
+.status-error {
+  margin-left: 12px;
+  color: #f87171;
+  background-color: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-right {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+}
+
+.ctrl-btn {
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: #151c29;
+  color: #cbd5e1;
+  border: 1px solid #2a374f;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  height: 32px;
+  padding: 0 14px;
+  margin-left: 10px;
+  cursor: pointer;
+}
+
+.ctrl-btn:active {
+  background-color: #243147;
+  color: #ffffff;
+}
+
+.ctrl-btn.is-active {
+  background-color: #26213d;
+  border-color: #6d28d9;
+  color: #ddd6fe;
+}
+
+/* ==========================================================================
+   低耗能夜間調暗遮罩
+   ========================================================================== */
+.night-dimmer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: #000000;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* 夜間模式開啟時略微柔和化紅色徽章對比 */
+body.is-night .kmb-badge {
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   直向防錯排版後備（若 iPad 意外轉至 768x1024 直向仍維持整齊不破版）
+   ========================================================================== */
+@media screen and (max-width: 900px) {
+  .main-grid {
+    -webkit-flex-direction: column;
+    flex-direction: column;
+  }
+
+  .left-col {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 12px;
+    -webkit-flex: 0 0 auto;
+    flex: 0 0 auto;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+  }
+
+  .clock-card {
+    width: 44%;
+    margin-bottom: 0;
+    margin-right: 12px;
+  }
+
+  .clock-hm {
+    font-size: 56px;
+  }
+
+  .weather-card {
+    -webkit-flex: 1 1 auto;
+    flex: 1 1 auto;
+  }
+
+  .forecast-section {
+    display: none;
+  }
+
+  .right-col {
+    -webkit-flex: 1 1 auto;
+    flex: 1 1 auto;
+  }
+
+  .hero-num {
+    font-size: 108px;
+  }
+}

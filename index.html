@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="香港家居資訊板">
+  <meta name="format-detection" content="telephone=no">
+  <title>香港家居資訊與九巴 30X 實時班次</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 主畫面：左右分欄 (40% / 60%) -->
+    <main class="main-grid">
+      <!-- 左側欄：時鐘 + 香港天文台天氣 -->
+      <section class="left-col">
+        <!-- 時鐘與日期卡片 -->
+        <div class="card clock-card">
+          <div class="clock-meta">
+            <span class="tz-badge">香港時間 HKT</span>
+            <span id="night-status-pill" class="mode-pill is-hidden">夜間調暗</span>
+          </div>
+          <div class="clock-time-row">
+            <span id="clock-hm" class="clock-hm">--:--</span>
+            <span id="clock-sec" class="clock-sec">:00</span>
+          </div>
+          <div id="clock-date" class="clock-date">載入日期中...</div>
+        </div>
+
+        <!-- 香港天文台即時天氣與未來預報卡片 -->
+        <div class="card weather-card">
+          <div class="weather-current">
+            <div class="weather-icon-wrap" id="weather-icon-wrap">
+              <img id="weather-icon-img" class="weather-icon-img is-hidden" alt="天氣圖示">
+              <span id="weather-icon-fallback" class="weather-icon-fallback">--</span>
+            </div>
+            <div class="weather-temp-block">
+              <div class="weather-temp-row">
+                <span id="weather-temp" class="weather-temp">--°</span>
+                <span class="weather-unit">C</span>
+              </div>
+              <div class="weather-sub-row">
+                <span id="weather-station" class="weather-station">荃灣可觀</span>
+                <span class="meta-sep">｜</span>
+                <span id="weather-humidity" class="weather-humidity">濕度 --%</span>
+                <span id="weather-rain" class="weather-rain is-hidden"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 生效天氣警告區 -->
+          <div id="warning-box" class="warning-box is-calm">
+            <span id="warning-badge" class="warning-badge">天氣提示</span>
+            <div id="warning-text" class="warning-text">載入天文台警告資訊中...</div>
+          </div>
+
+          <!-- 未來 3-4 日精簡預報 -->
+          <div class="forecast-section">
+            <div class="section-label">未來數日預報</div>
+            <div id="forecast-list" class="forecast-list">
+              <div class="forecast-placeholder">正在載入九天預報...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右側主區：九巴 30X 專屬單一大卡片 -->
+      <section class="right-col">
+        <div class="card bus-card" id="bus-card">
+          <!-- 頂部路線與車站標題列 -->
+          <header class="bus-header">
+            <div class="bus-header-left">
+              <div class="kmb-badge" id="bus-route-badge">30X</div>
+              <div class="bus-title-group">
+                <div class="bus-stop-row">
+                  <span class="bus-stop-name" id="bus-stop-name">橫龍街</span>
+                  <span class="bus-official-stop" id="bus-official-stop">荃灣橫窩仔街站</span>
+                </div>
+                <div class="bus-dest-row">
+                  <span class="dest-arrow">→</span>
+                  <span class="dest-prefix">往</span>
+                  <span class="bus-dest-name" id="bus-dest-name">黃埔花園</span>
+                </div>
+              </div>
+            </div>
+            <div class="bus-header-right">
+              <span id="bus-live-pill" class="live-pill">實時班次</span>
+            </div>
+          </header>
+
+          <!-- 主視覺區：第 1 班車（下一班車） -->
+          <div class="bus-hero" id="bus-hero">
+            <div class="hero-top-row">
+              <span class="hero-label">下一班車</span>
+              <div class="hero-badges">
+                <span id="bus-1-alert" class="alert-pill is-hidden">準備出門</span>
+                <span id="bus-1-rmk" class="rmk-pill">載入中</span>
+              </div>
+            </div>
+
+            <div class="hero-main-row">
+              <div class="hero-countdown" id="bus-1-countdown">
+                <span class="hero-num" id="bus-1-num">--</span>
+                <span class="hero-unit" id="bus-1-unit">分鐘</span>
+              </div>
+            </div>
+
+            <div class="hero-bottom-row">
+              <div class="hero-eta-group">
+                <span class="hero-eta-label">預計到站時間</span>
+                <span class="hero-eta-time" id="bus-1-eta">--:--</span>
+              </div>
+              <div class="hero-note" id="bus-1-note">正在連接九巴實時到站系統...</div>
+            </div>
+          </div>
+
+          <!-- 次要班次區：第 2 班及第 3 班車 -->
+          <div class="bus-upcoming">
+            <div class="upcoming-row" id="bus-row-2">
+              <div class="upcoming-seq">第 2 班</div>
+              <div class="upcoming-countdown" id="bus-2-countdown">-- 分鐘</div>
+              <div class="upcoming-meta">
+                <span class="upcoming-eta" id="bus-2-eta">--:--</span>
+                <span class="rmk-pill is-compact" id="bus-2-rmk">--</span>
+              </div>
+            </div>
+
+            <div class="upcoming-row" id="bus-row-3">
+              <div class="upcoming-seq">第 3 班</div>
+              <div class="upcoming-countdown" id="bus-3-countdown">-- 分鐘</div>
+              <div class="upcoming-meta">
+                <span class="upcoming-eta" id="bus-3-eta">--:--</span>
+                <span class="rmk-pill is-compact" id="bus-3-rmk">--</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 底部極窄狀態列 -->
+    <footer class="status-bar">
+      <div class="status-left">
+        <span id="status-bus-time" class="status-item">九巴更新：--:--:--</span>
+        <span class="status-sep">｜</span>
+        <span id="status-weather-time" class="status-item">天氣更新：--:--</span>
+        <span id="status-error" class="status-error is-hidden"></span>
+      </div>
+      <div class="status-right">
+        <button type="button" id="btn-refresh" class="ctrl-btn">立即刷新</button>
+        <button type="button" id="btn-night" class="ctrl-btn">夜間：自動</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 低耗能夜間調暗遮罩（不阻擋觸控事件） -->
+  <div id="night-dimmer" class="night-dimmer"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
