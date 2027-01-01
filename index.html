@@ -17,17 +17,36 @@
     <main class="main-grid">
       <!-- 左側欄：時鐘 + 香港天文台天氣 -->
       <section class="left-col">
-        <!-- 時鐘與日期卡片 -->
+        <!-- 時鐘、日期與傳統農曆通勝卡片 -->
         <div class="card clock-card">
           <div class="clock-meta">
-            <span class="tz-badge">香港時間 HKT</span>
+            <div class="clock-meta-left">
+              <span class="tz-badge">香港時間 HKT</span>
+              <span id="lunar-jieqi-pill" class="jieqi-pill is-hidden"></span>
+            </div>
             <span id="night-status-pill" class="mode-pill is-hidden">夜間調暗</span>
           </div>
           <div class="clock-time-row">
             <span id="clock-hm" class="clock-hm">--:--</span>
             <span id="clock-sec" class="clock-sec">:00</span>
           </div>
-          <div id="clock-date" class="clock-date">載入日期中...</div>
+          <div class="clock-date-row">
+            <span id="clock-date" class="clock-date">載入日期中...</span>
+            <span id="lunar-date" class="lunar-date"></span>
+          </div>
+          <div id="lunar-meta" class="lunar-meta"></div>
+
+          <!-- 傳統通勝：宜／忌 -->
+          <div id="almanac-box" class="almanac-box">
+            <div class="almanac-row">
+              <span class="almanac-badge is-yi">宜</span>
+              <span id="almanac-yi" class="almanac-items">載入中...</span>
+            </div>
+            <div class="almanac-row">
+              <span class="almanac-badge is-ji">忌</span>
+              <span id="almanac-ji" class="almanac-items">載入中...</span>
+            </div>
+          </div>
         </div>
 
         <!-- 香港天文台即時天氣與未來預報卡片 -->
@@ -159,6 +178,7 @@
   <!-- 低耗能夜間調暗遮罩（不阻擋觸控事件） -->
   <div id="night-dimmer" class="night-dimmer"></div>
 
+  <script src="lunar.js"></script>
   <script src="config.js"></script>
   <script src="app.js"></script>
 </body>

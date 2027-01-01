@@ -56,6 +56,15 @@ window.DASHBOARD_CONFIG = {
     refreshMs: 900000
   },
 
+  almanac: {
+    // 啟用傳統農曆、干支、節氣、沖煞與通勝「宜／忌」（100% 本機離線計算）
+    enabled: true,
+
+    // 「宜」與「忌」各自最多顯示項目數（配合 1024x768 單行清晰閱讀）
+    maxYiItems: 7,
+    maxJiItems: 7
+  },
+
   nightMode: {
     // 自動夜間調暗時段（香港時間 24 小時制）
     autoStart: '23:30',

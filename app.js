@@ -13,6 +13,7 @@
   var CFG = window.DASHBOARD_CONFIG || {};
   var BUS_CFG = CFG.bus || {};
   var WX_CFG = CFG.weather || {};
+  var ALMANAC_CFG = CFG.almanac || {};
   var NIGHT_CFG = CFG.nightMode || {};
   var SYS_CFG = CFG.system || {};
 
@@ -43,9 +44,10 @@
     nightPref: 'auto',
     nightActive: false,
 
-    // 記錄上次圖片 URL，避免重覆重繪
+    // 記錄上次圖片 URL、倒數區間及農曆日期，避免重覆重繪
     currentWxIconCode: null,
-    lastCountdownRenderSec: -1
+    lastCountdownRenderSec: -1,
+    lastAlmanacDateKey: ''
   };
 
   /* ------------------------------------------------------------------------
@@ -324,6 +326,157 @@
     }
   }
 
+  /* ------------------------------------------------------------------------
+     傳統農曆、干支、節氣、沖煞與通勝「宜／忌」（100% 本機計算 + 香港繁體轉換）
+     ------------------------------------------------------------------------ */
+  var S2HK_CHAR_MAP = {
+    '节': '節', '万': '萬', '圣': '聖', '梁': '樑', '东': '東', '习': '習',
+    '艺': '藝', '会': '會', '亲': '親', '坟': '墳', '门': '門', '饰': '飾',
+    '墙': '牆', '儿': '兒', '学': '學', '殓': '殮', '国': '國', '残': '殘',
+    '货': '貨', '财': '財', '动': '動', '劳': '勞', '渔': '漁', '寿': '壽',
+    '帐': '帳', '启': '啟', '钻': '鑽', '庆': '慶', '诞': '誕', '坏': '壞',
+    '绘': '繪', '处': '處', '妇': '婦', '机': '機', '满': '滿', '涂': '塗',
+    '党': '黨', '军': '軍', '开': '開', '仓': '倉', '厕': '廁', '归': '歸',
+    '宁': '寧', '惊': '驚', '蛰': '蟄', '执': '執', '扫': '掃', '挂': '掛',
+    '师': '師', '马': '馬', '斋': '齋', '断': '斷', '蚁': '蟻', '无': '無',
+    '种': '種', '树': '樹', '医': '醫', '费': '費', '权': '權', '养': '養',
+    '猪': '豬', '发': '髮', '猎': '獵', '盖': '蓋', '竖': '豎', '筑': '築',
+    '纳': '納', '经': '經', '络': '絡', '结': '結', '网': '網', '产': '產',
+    '腊': '臘', '丧': '喪', '补': '補', '订': '訂', '词': '詞', '讼': '訟',
+    '诸': '諸', '谢': '謝', '谷': '穀', '进': '進', '庙': '廟', '桥': '橋',
+    '车': '車', '阳': '陽', '针': '針', '闭': '閉', '问': '問', '闰': '閏',
+    '雇': '僱', '佣': '傭', '馀': '餘', '鸡': '雞', '龙': '龍', '头': '頭'
+  };
+
+  function toTraditionalHK(str) {
+    if (!str || typeof str !== 'string') {
+      return '';
+    }
+    var out = '';
+    for (var i = 0; i < str.length; i++) {
+      var ch = str.charAt(i);
+      out += S2HK_CHAR_MAP[ch] ? S2HK_CHAR_MAP[ch] : ch;
+    }
+    return out;
+  }
+
+  function formatAlmanacList(arr, maxCount) {
+    if (!arr || !arr.length) {
+      return '無';
+    }
+    var limit = maxCount && maxCount > 0 ? maxCount : 7;
+    var list = [];
+    for (var i = 0; i < arr.length && list.length < limit; i++) {
+      var item = toTraditionalHK(trimStr(arr[i]));
+      if (item) {
+        list.push(item);
+      }
+    }
+    return list.length > 0 ? list.join('・') : '無';
+  }
+
+  function renderLunarAlmanac(hkt) {
+    if (state.lastAlmanacDateKey === hkt.dateKey) {
+      return;
+    }
+
+    var almanacBox = $('almanac-box');
+    var lunarDateEl = $('lunar-date');
+    var lunarMetaEl = $('lunar-meta');
+    var jieqiEl = $('lunar-jieqi-pill');
+    var yiEl = $('almanac-yi');
+    var jiEl = $('almanac-ji');
+
+    if (ALMANAC_CFG.enabled === false || typeof window.Solar === 'undefined') {
+      if (almanacBox) almanacBox.className = 'almanac-box is-hidden';
+      if (lunarMetaEl) lunarMetaEl.className = 'lunar-meta is-hidden';
+      if (lunarDateEl) lunarDateEl.textContent = '';
+      if (jieqiEl) jieqiEl.className = 'jieqi-pill is-hidden';
+      state.lastAlmanacDateKey = hkt.dateKey;
+      return;
+    }
+
+    try {
+      var solar = window.Solar.fromYmd(hkt.year, hkt.month, hkt.day);
+      var lunar = solar.getLunar();
+
+      var yearGz = toTraditionalHK(lunar.getYearInGanZhi());
+      var zodiac = toTraditionalHK(lunar.getYearShengXiao());
+      var monthCn = toTraditionalHK(lunar.getMonthInChinese());
+      var dayCn = toTraditionalHK(lunar.getDayInChinese());
+      var monthGz = toTraditionalHK(lunar.getMonthInGanZhi());
+      var dayGz = toTraditionalHK(lunar.getDayInGanZhi());
+      var chongZodiac = toTraditionalHK(lunar.getDayChongShengXiao());
+      var shaDir = toTraditionalHK(lunar.getDaySha());
+      var zhiXing = toTraditionalHK(lunar.getZhiXing());
+
+      // 農曆月日
+      if (lunarDateEl) {
+        lunarDateEl.textContent = '農曆' + monthCn + '月' + dayCn;
+      }
+
+      // 傳統節日或廿四節氣徽章
+      if (jieqiEl) {
+        var fests = lunar.getFestivals ? lunar.getFestivals() : [];
+        var todayJq = lunar.getJieQi ? toTraditionalHK(lunar.getJieQi()) : '';
+        var badgeText = '';
+
+        if (fests && fests.length > 0) {
+          badgeText = toTraditionalHK(fests[0]);
+        } else if (todayJq) {
+          badgeText = '節氣：' + todayJq;
+        } else if (lunar.getNextJieQi) {
+          var nextJq = lunar.getNextJieQi();
+          if (nextJq && nextJq.getName && nextJq.getSolar) {
+            var jqSolar = nextJq.getSolar();
+            badgeText = toTraditionalHK(nextJq.getName()) + ' ' + jqSolar.getMonth() + '/' + jqSolar.getDay();
+          }
+        }
+
+        if (badgeText) {
+          jieqiEl.textContent = badgeText;
+          jieqiEl.className = 'jieqi-pill';
+        } else {
+          jieqiEl.className = 'jieqi-pill is-hidden';
+        }
+      }
+
+      // 干支紀年、建除十二神及沖煞
+      if (lunarMetaEl) {
+        var metaParts = [
+          yearGz + zodiac + '年・' + monthGz + '月・' + dayGz + '日',
+          zhiXing ? (zhiXing + '日') : '',
+          (chongZodiac && shaDir) ? ('沖' + chongZodiac + '煞' + shaDir) : ''
+        ];
+        var cleanMeta = [];
+        for (var m = 0; m < metaParts.length; m++) {
+          if (metaParts[m]) {
+            cleanMeta.push(metaParts[m]);
+          }
+        }
+        lunarMetaEl.textContent = cleanMeta.join('　');
+        lunarMetaEl.className = 'lunar-meta';
+      }
+
+      // 通勝「宜」與「忌」
+      var maxYi = typeof ALMANAC_CFG.maxYiItems === 'number' ? ALMANAC_CFG.maxYiItems : 7;
+      var maxJi = typeof ALMANAC_CFG.maxJiItems === 'number' ? ALMANAC_CFG.maxJiItems : 7;
+      if (yiEl) {
+        yiEl.textContent = formatAlmanacList(lunar.getDayYi(), maxYi);
+      }
+      if (jiEl) {
+        jiEl.textContent = formatAlmanacList(lunar.getDayJi(), maxJi);
+      }
+      if (almanacBox) {
+        almanacBox.className = 'almanac-box';
+      }
+
+      state.lastAlmanacDateKey = hkt.dateKey;
+    } catch (e) {
+      if (almanacBox) almanacBox.className = 'almanac-box is-hidden';
+    }
+  }
+
   function tickClock() {
     var nowMs = Date.now();
     var hkt = getHKTParts(nowMs);
@@ -339,9 +492,10 @@
       secEl.textContent = ':' + pad2(hkt.second);
     }
     if (dateEl) {
-      dateEl.textContent = hkt.year + '年' + hkt.month + '月' + hkt.day + '日　' + WEEKDAYS_TC[hkt.weekday];
+      dateEl.textContent = hkt.year + '年' + hkt.month + '月' + hkt.day + '日 ' + WEEKDAYS_TC[hkt.weekday];
     }
 
+    renderLunarAlmanac(hkt);
     applyNightMode(hkt);
     checkDailyReload(hkt);
 
