@@ -13,9 +13,9 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- 主畫面：左右分欄 (40% / 60%) -->
+    <!-- 主畫面：左右分欄（左側 2/3 時間天氣預報 ／ 右側 1/3 九巴 30X） -->
     <main class="main-grid">
-      <!-- 左側欄：時鐘 + 香港天文台天氣 -->
+      <!-- 左側主欄（約 66%）：時鐘、農曆通勝 + 香港天文台天氣與未來 7 天預報 -->
       <section class="left-col">
         <!-- 時鐘、日期與傳統農曆通勝卡片 -->
         <div class="card clock-card">
@@ -26,15 +26,18 @@
             </div>
             <span id="night-status-pill" class="mode-pill is-hidden">夜間調暗</span>
           </div>
-          <div class="clock-time-row">
-            <span id="clock-hm" class="clock-hm">--:--</span>
-            <span id="clock-sec" class="clock-sec">:00</span>
+
+          <div class="clock-hero-row">
+            <div class="clock-time-row">
+              <span id="clock-hm" class="clock-hm">--:--</span>
+              <span id="clock-sec" class="clock-sec">:00</span>
+            </div>
+            <div class="clock-date-block">
+              <div id="clock-date" class="clock-date">載入日期中...</div>
+              <div id="lunar-date" class="lunar-date"></div>
+              <div id="lunar-meta" class="lunar-meta"></div>
+            </div>
           </div>
-          <div class="clock-date-row">
-            <span id="clock-date" class="clock-date">載入日期中...</span>
-            <span id="lunar-date" class="lunar-date"></span>
-          </div>
-          <div id="lunar-meta" class="lunar-meta"></div>
 
           <!-- 傳統通勝：宜／忌 -->
           <div id="almanac-box" class="almanac-box">
@@ -49,31 +52,33 @@
           </div>
         </div>
 
-        <!-- 香港天文台即時天氣與未來預報卡片 -->
+        <!-- 香港天文台即時天氣與未來 7 天預報卡片 -->
         <div class="card weather-card">
-          <div class="weather-current">
-            <div class="weather-icon-wrap" id="weather-icon-wrap">
-              <img id="weather-icon-img" class="weather-icon-img is-hidden" alt="天氣圖示">
-              <span id="weather-icon-fallback" class="weather-icon-fallback">--</span>
-            </div>
-            <div class="weather-temp-block">
-              <div class="weather-temp-row">
-                <span id="weather-temp" class="weather-temp">--°</span>
-                <span class="weather-unit">C</span>
+          <div class="weather-top-bar">
+            <div class="weather-current">
+              <div class="weather-icon-wrap" id="weather-icon-wrap">
+                <img id="weather-icon-img" class="weather-icon-img is-hidden" alt="天氣圖示">
+                <span id="weather-icon-fallback" class="weather-icon-fallback">--</span>
               </div>
-              <div class="weather-sub-row">
-                <span id="weather-station" class="weather-station">荃灣可觀</span>
-                <span class="meta-sep">｜</span>
-                <span id="weather-humidity" class="weather-humidity">濕度 --%</span>
-                <span id="weather-rain" class="weather-rain is-hidden"></span>
+              <div class="weather-temp-block">
+                <div class="weather-temp-row">
+                  <span id="weather-temp" class="weather-temp">--°</span>
+                  <span class="weather-unit">C</span>
+                </div>
+                <div class="weather-sub-row">
+                  <span id="weather-station" class="weather-station">荃灣可觀</span>
+                  <span class="meta-sep">｜</span>
+                  <span id="weather-humidity" class="weather-humidity">濕度 --%</span>
+                  <span id="weather-rain" class="weather-rain is-hidden"></span>
+                </div>
               </div>
             </div>
-          </div>
 
-          <!-- 生效天氣警告區 -->
-          <div id="warning-box" class="warning-box is-calm">
-            <span id="warning-badge" class="warning-badge">天氣提示</span>
-            <div id="warning-text" class="warning-text">載入天文台警告資訊中...</div>
+            <!-- 生效天氣警告區（置於即時天氣右側，釋放完整垂直空間給 7 天預報） -->
+            <div id="warning-box" class="warning-box is-calm">
+              <span id="warning-badge" class="warning-badge">天氣提示</span>
+              <div id="warning-text" class="warning-text">載入天文台警告資訊中...</div>
+            </div>
           </div>
 
           <!-- 未來 7 天精簡預報 -->
@@ -86,27 +91,25 @@
         </div>
       </section>
 
-      <!-- 右側主區：九巴 30X 專屬單一大卡片 -->
+      <!-- 右側專欄（約 34%）：九巴 30X 專屬卡片 -->
       <section class="right-col">
         <div class="card bus-card" id="bus-card">
           <!-- 頂部路線與車站標題列 -->
           <header class="bus-header">
-            <div class="bus-header-left">
+            <div class="bus-header-top">
               <div class="kmb-badge" id="bus-route-badge">30X</div>
-              <div class="bus-title-group">
-                <div class="bus-stop-row">
-                  <span class="bus-stop-name" id="bus-stop-name">橫龍街</span>
-                  <span class="bus-official-stop" id="bus-official-stop">荃灣橫窩仔街站</span>
-                </div>
-                <div class="bus-dest-row">
-                  <span class="dest-arrow">→</span>
-                  <span class="dest-prefix">往</span>
-                  <span class="bus-dest-name" id="bus-dest-name">黃埔花園</span>
-                </div>
-              </div>
-            </div>
-            <div class="bus-header-right">
               <span id="bus-live-pill" class="live-pill">實時班次</span>
+            </div>
+            <div class="bus-title-group">
+              <div class="bus-stop-row">
+                <span class="bus-stop-name" id="bus-stop-name">橫龍街</span>
+                <span class="bus-official-stop" id="bus-official-stop">荃灣橫窩仔街站</span>
+              </div>
+              <div class="bus-dest-row">
+                <span class="dest-arrow">→</span>
+                <span class="dest-prefix">往</span>
+                <span class="bus-dest-name" id="bus-dest-name">黃埔花園</span>
+              </div>
             </div>
           </header>
 
@@ -129,7 +132,7 @@
 
             <div class="hero-bottom-row">
               <div class="hero-eta-group">
-                <span class="hero-eta-label">預計到站時間</span>
+                <span class="hero-eta-label">預計到站</span>
                 <span class="hero-eta-time" id="bus-1-eta">--:--</span>
               </div>
               <div class="hero-note" id="bus-1-note">正在連接九巴實時到站系統...</div>
@@ -139,20 +142,24 @@
           <!-- 次要班次區：第 2 班及第 3 班車 -->
           <div class="bus-upcoming">
             <div class="upcoming-row" id="bus-row-2">
-              <div class="upcoming-seq">第 2 班</div>
-              <div class="upcoming-countdown" id="bus-2-countdown">-- 分鐘</div>
-              <div class="upcoming-meta">
-                <span class="upcoming-eta" id="bus-2-eta">--:--</span>
+              <div class="upcoming-top">
+                <span class="upcoming-seq">第 2 班</span>
                 <span class="rmk-pill is-compact" id="bus-2-rmk">--</span>
+              </div>
+              <div class="upcoming-bottom">
+                <span class="upcoming-countdown" id="bus-2-countdown">-- 分鐘</span>
+                <span class="upcoming-eta" id="bus-2-eta">--:--</span>
               </div>
             </div>
 
             <div class="upcoming-row" id="bus-row-3">
-              <div class="upcoming-seq">第 3 班</div>
-              <div class="upcoming-countdown" id="bus-3-countdown">-- 分鐘</div>
-              <div class="upcoming-meta">
-                <span class="upcoming-eta" id="bus-3-eta">--:--</span>
+              <div class="upcoming-top">
+                <span class="upcoming-seq">第 3 班</span>
                 <span class="rmk-pill is-compact" id="bus-3-rmk">--</span>
+              </div>
+              <div class="upcoming-bottom">
+                <span class="upcoming-countdown" id="bus-3-countdown">-- 分鐘</span>
+                <span class="upcoming-eta" id="bus-3-eta">--:--</span>
               </div>
             </div>
           </div>
